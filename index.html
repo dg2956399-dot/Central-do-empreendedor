@@ -1,288 +1,157 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06163d">
 <title>LP MODAS | Vista seu estilo!</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f6fa;
-  color: #222;
-}
-header {
-  background: #071b43;
-  color: white;
-  padding: 15px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-.logo {
-  font-size: 27px;
-  font-weight: bold;
-}
-.logo span {
-  color: #ffcf32;
-}
-.slogan {
-  font-size: 12px;
-  color: #ddd;
-  margin-top: 4px;
-}
-.search {
-  flex: 1;
-  max-width: 450px;
-  display: flex;
-}
-.search input {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  border-radius: 6px 0 0 6px;
-}
-.search button {
-  padding: 12px 17px;
-  border: none;
-  background: #ffcf32;
-  border-radius: 0 6px 6px 0;
-  cursor: pointer;
-}
-.header-actions {
-  display: flex;
-  gap: 15px;
-  align-items: center;
-}
-.header-actions a {
-  color: white;
-  text-decoration: none;
-}
-nav {
-  background: white;
-  padding: 14px 5%;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 25px;
-  box-shadow: 0 2px 5px #ddd;
-}
-nav a {
-  color: #071b43;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 14px;
-}
-.banner {
-  margin: 20px auto;
-  width: 92%;
-  min-height: 260px;
-  border-radius: 12px;
-  background: linear-gradient(120deg,#071b43,#1555a0);
-  color: white;
-  display: flex;
-  align-items: center;
-  padding: 35px;
-  overflow: hidden;
-}
-.banner-content {
-  max-width: 500px;
-}
-.banner h1 {
-  font-size: 38px;
-  margin-bottom: 12px;
-}
-.banner p {
-  font-size: 17px;
-  margin-bottom: 20px;
-}
-.banner button {
-  padding: 13px 25px;
-  background: #ffcf32;
-  color: #071b43;
-  border: none;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-}
-.section {
-  width: 92%;
-  margin: 30px auto;
-}
-.section h2 {
-  color: #071b43;
-  margin-bottom: 20px;
-}
-.categories {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
-  gap: 15px;
-}
-.category {
-  background: white;
-  padding: 22px 10px;
-  border-radius: 10px;
-  text-align: center;
-  font-weight: bold;
-  box-shadow: 0 2px 8px #ddd;
-}
-.category a {
-  color: #071b43;
-  text-decoration: none;
-}
-.promo {
-  background: #ffcf32;
-  color: #071b43;
-  padding: 20px;
-  text-align: center;
-  font-weight: bold;
-  margin: 30px 0;
-}
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
-  gap: 18px;
-}
-.product {
-  background: white;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px #ddd;
-  position: relative;
-}
-.product img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-}
-.product-info {
-  padding: 12px;
-}
-.product-info h3 {
-  font-size: 15px;
-  margin-bottom: 8px;
-}
-.price {
-  color: #087b42;
-  font-size: 19px;
-  font-weight: bold;
-}
-.old-price {
-  color: #888;
-  text-decoration: line-through;
-  font-size: 12px;
-}
-.product button {
-  width: 100%;
-  padding: 11px;
-  background: #071b43;
-  color: white;
-  border: none;
-  margin-top: 10px;
-  border-radius: 5px;
-  cursor: pointer;
-}
-.favorite {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  background: white;
-  border: none;
-  border-radius: 50%;
-  padding: 8px;
-  cursor: pointer;
-  font-size: 19px;
-}
-footer {
-  background: #071b43;
-  color: white;
-  text-align: center;
-  padding: 30px 15px;
-  margin-top: 40px;
-}
-@media(max-width:600px) {
-  header {
-    justify-content: center;
-  }
-  .search {
-    order: 3;
-    flex-basis: 100%;
-  }
-  .banner {
-    min-height: 220px;
-    padding: 25px;
-  }
-  .banner h1 {
-    font-size: 29px;
-  }
+:root{--navy:#06163d;--blue:#0758c9;--yellow:#ffd329;--light:#f3f5fa;--ink:#101a36;--muted:#69738a;--white:#fff;--shadow:0 5px 18px #071b4315}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--ink)}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.benefits{background:#04112f;color:#fff;display:flex;justify-content:space-around;gap:12px;padding:10px 3%;font-size:13px;font-weight:700}
+.benefits span{display:flex;align-items:center;gap:8px}.benefits b{font-size:23px}
+.top-header{background:var(--navy);color:#fff;padding:17px 3%;display:grid;grid-template-columns:auto minmax(220px,1fr) auto auto;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;min-width:245px}
+.hanger{font-size:58px;color:var(--yellow);line-height:1}
+.brand-name{font-size:clamp(27px,3.2vw,45px);font-weight:900;letter-spacing:-2px;white-space:nowrap}
+.brand-name span{color:var(--yellow);font-style:italic}.tagline{font-size:17px;text-align:right;font-style:italic;margin-top:-2px}
+.search{height:54px;display:flex;background:#fff;border-radius:30px;overflow:hidden;max-width:650px;width:100%}
+.search input{border:0;outline:0;padding:0 22px;flex:1;min-width:0;color:#222}.search button{border:0;background:#fff;color:var(--navy);font-size:24px;padding:0 20px;cursor:pointer}
+.header-link{color:#fff;text-align:center;font-weight:bold;white-space:nowrap}.header-link .big{display:block;font-size:30px}.cart-count{background:#f21f2d;color:#fff;border-radius:50%;padding:3px 8px;font-size:13px;vertical-align:top}
+.nav-wrap{background:#fff;padding:0 2%;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow);position:sticky;top:0;z-index:10}
+.category-menu{background:var(--yellow);border:0;border-radius:13px;padding:16px 22px;font-weight:900;font-size:17px;white-space:nowrap;cursor:pointer}
+nav{display:flex;align-items:center;justify-content:space-around;flex:1;min-width:0}
+nav a{padding:16px 12px;font-weight:800;text-align:center;border-right:1px solid #d9deea;flex:1;white-space:nowrap}
+nav a:last-child{border:0}nav a span{display:block;font-size:22px;margin-bottom:3px}
+.hero{margin:0 auto;min-height:310px;background:linear-gradient(90deg,#06163d 0%,#0647a6 52%,#06163d 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:35px 5%;overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(125deg,transparent 0 65px,#1684ff33 67px 75px,transparent 78px 130px)}
+.hero-copy{position:relative;z-index:1;max-width:600px}.hero h1{font-size:clamp(38px,5vw,68px);font-weight:900;line-height:1.02;letter-spacing:-2px}.hero h1 span{color:var(--yellow)}.hero p{font-size:clamp(18px,2vw,25px);margin:14px 0 22px}.hero button{background:var(--yellow);color:var(--navy);border:0;border-radius:9px;padding:15px 28px;font-weight:900;cursor:pointer}
+.hero-art{position:relative;z-index:1;width:38%;max-width:450px;text-align:center;font-size:clamp(75px,13vw,170px);filter:drop-shadow(0 10px 10px #0005)}
+.hero-stamp{position:absolute;right:4%;top:18%;background:var(--yellow);color:#07183d;padding:14px 18px;transform:rotate(7deg);font-weight:900;font-size:19px;border-radius:6px}
+.category-strip{display:grid;grid-template-columns:repeat(10,minmax(90px,1fr));gap:10px;padding:14px 2%;background:#fff;overflow-x:auto}
+.category-tile{min-width:90px;text-align:center;font-weight:800;font-size:14px}
+.category-tile img{width:100%;height:90px;object-fit:cover;border-radius:12px;background:#e9edf7;display:block;margin-bottom:5px}
+.promo-banners{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 2%}
+.promo-card{min-height:88px;border-radius:13px;color:white;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px;text-align:left;font-weight:900;font-size:clamp(15px,2vw,23px)}
+.promo-card b{font-size:clamp(30px,4vw,48px)}.pink{background:linear-gradient(110deg,#f00073,#ff2d9b)}.blue{background:linear-gradient(110deg,#0647d9,#0879ff)}.purple{background:linear-gradient(110deg,#5900a8,#a000dc)}
+.section{padding:12px 2%;margin:0 auto 18px;max-width:1600px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.section-heading h2{font-size:clamp(22px,2.5vw,30px);color:var(--navy)}.section-heading a{color:#0758c9;font-weight:800}
+.products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}
+.product{background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.product-photo{height:clamp(160px,20vw,260px);width:100%;object-fit:cover;display:block;background:#e9edf7}
+.discount{position:absolute;top:10px;left:9px;background:#ed1c2e;color:white;border-radius:20px;padding:5px 9px;font-weight:900;font-size:13px}
+.favorite{position:absolute;top:9px;right:9px;background:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:21px;cursor:pointer;color:var(--navy)}
+.product-info{padding:12px}.product-info h3{font-size:15px;min-height:36px;line-height:1.2}.old-price{color:#8790a2;text-decoration:line-through;font-size:13px;margin-top:7px}.price{font-size:21px;font-weight:900;color:#087b42;margin-top:2px}.installments{font-size:12px;color:#68738a;margin-top:3px}
+.add-cart{margin-top:10px;width:100%;border:0;background:var(--navy);color:white;padding:11px;border-radius:8px;font-weight:800;cursor:pointer}.add-cart:active{transform:scale(.98)}
+.bottom-nav{display:none}
+.whatsapp{position:fixed;right:22px;bottom:22px;background:#13c85a;color:white;border-radius:50px;padding:14px 18px;box-shadow:0 5px 18px #0003;z-index:20;font-weight:900}
+footer{background:var(--navy);color:white;text-align:center;padding:28px 15px;margin-top:35px}
+.toast{position:fixed;left:50%;bottom:85px;transform:translateX(-50%);background:#14213f;color:#fff;padding:12px 18px;border-radius:9px;z-index:30;display:none}
+@media(max-width:900px){.top-header{grid-template-columns:1fr auto;gap:12px}.brand{min-width:0}.search{grid-column:1/-1;grid-row:2;max-width:none}.header-link .big{font-size:24px}.nav-wrap{overflow-x:auto}.category-menu{padding:13px}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-art{width:28%}.hero-stamp{display:none}}
+@media(max-width:600px){
+.benefits{font-size:10px;padding:8px 2%;gap:5px}.benefits span{gap:4px}.benefits b{font-size:16px}
+.top-header{padding:12px 4%;grid-template-columns:1fr auto auto;gap:10px}.brand{gap:5px}.hanger{font-size:37px}.brand-name{font-size:27px;letter-spacing:-1px}.tagline{font-size:11px}.header-link{font-size:11px}.header-link .big{font-size:21px}
+.search{height:43px;grid-column:1/-1;grid-row:2}.search input{padding:0 15px;font-size:14px}
+.nav-wrap{display:block;padding:0}.category-menu{display:none}nav{overflow-x:auto;justify-content:flex-start}nav a{font-size:12px;padding:10px 15px;min-width:88px}nav a span{font-size:18px}
+.hero{margin:12px 3%;border-radius:14px;min-height:210px;padding:22px 20px}.hero h1{font-size:34px}.hero p{font-size:15px;max-width:270px}.hero button{padding:12px 17px}.hero-art{font-size:78px;width:25%}
+.category-strip{grid-template-columns:repeat(10,95px);padding:10px 3%}.category-tile img{height:75px}
+.promo-banners{grid-template-columns:1fr;gap:8px;margin:10px 3%}.promo-card{min-height:65px;justify-content:flex-start;padding-left:20px}
+.section{padding:8px 3%}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-photo{height:190px}.product-info{padding:10px}.product-info h3{font-size:14px}
+.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -3px 14px #071b4320;z-index:15;justify-content:space-around;padding:8px 2% calc(8px + env(safe-area-inset-bottom));}
+.bottom-nav a{text-align:center;font-size:11px;font-weight:700;color:var(--navy);min-width:0}.bottom-nav span{display:block;font-size:22px;margin-bottom:2px}
+.whatsapp{right:12px;bottom:76px;padding:11px 13px;font-size:13px}
+footer{margin-bottom:65px}
 }
 </style>
 </head>
 <body>
-
-<header>
-  <div>
-    <div class="logo">👗 <span>LP</span> MODAS</div>
-    <div class="slogan">Vista seu estilo!</div>
-  </div>
-
-  <div class="search">
-    <input type="search" placeholder="O que você está procurando?">
-    <button>🔍</button>
-  </div>
-
-  <div class="header-actions">
-    <a href="#">👤 Minha conta</a>
-    <a href="#produtos">🛒 Carrinho <span id="cartCount">0</span></a>
-  </div>
-</header>
-
-<nav>
-  <a href="#">Início</a>
-  <a href="#categorias">Feminino</a>
-  <a href="#categorias">Masculino</a>
-  <a href="#categorias">Infantil</a>
-  <a href="#produtos">Ofertas</a>
-  <a href="#produtos">Mais vendidos</a>
-</nav>
-
-<section class="banner">
-  <div class="banner-content">
-    <h1>Vista seu estilo!</h1>
-    <p>Encontre as melhores tendências da moda em um só lugar.</p>
-    <button onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">
-      COMPRAR AGORA
-    </button>
-  </div>
-</section>
-
-<section class="section" id="categorias">
-  <h2>Explore nossas categorias</h2>
-  <div class="categories">
-    <div class="category">👗<br>Feminino</div>
-    <div class="category">👔<br>Masculino</div>
-    <div class="category">👕<br>Camisetas</div>
-    <div class="category">👖<br>Calças</div>
-    <div class="category">👟<br>Calçados</div>
-    <div class="category">👜<br>Acessórios</div>
-  </div>
-</section>
-
-<div class="promo">
-  🔥 OFERTAS ESPECIAIS — APROVEITE NOSSAS PROMOÇÕES!
+<div class="benefits">
+  <span><b>🚚</b> Frete grátis* acima de R$ 99,90</span>
+  <span><b>🛡️</b> Compra segura</span>
+  <span><b>💳</b> Até 12x no cartão*</span>
+  <span><b>🎧</b> Atendimento</span>
 </div>
-
+<header class="top-header">
+  <a class="brand" href="#">
+    <span class="hanger">♧</span>
+    <div><div class="brand-name">LP <span>MODAS</span></div><div class="tagline">Vista seu estilo!</div></div>
+  </a>
+  <form class="search" id="searchForm">
+    <input id="searchInput" type="search" placeholder="O que você está procurando?" aria-label="Buscar produtos">
+    <button type="submit" aria-label="Buscar">🔍</button>
+  </form>
+  <a class="header-link" href="#conta"><span class="big">♙</span>Entrar ou cadastre-se</a>
+  <a class="header-link" href="#produtos"><span class="big">🛒<small class="cart-count" id="cartCount">0</small></span>Meu carrinho</a>
+</header>
+<div class="nav-wrap">
+  <button class="category-menu" onclick="document.getElementById('categorias').scrollIntoView({behavior:'smooth'})">☰ &nbsp;Categorias⌄</button>
+  <nav>
+    <a href="#"><span>⌂</span>Início</a><a href="#categorias"><span>👗</span>Feminino</a><a href="#categorias"><span>👕</span>Masculino</a><a href="#categorias"><span>🧸</span>Infantil</a><a href="#ofertas"><span>🏷️</span>Promoções</a><a href="#favoritos"><span>♡</span>Favoritos</a>
+  </nav>
+</div>
+<main>
+<section class="hero">
+  <div class="hero-copy"><h1>LP <span>MODAS</span><br>Vista seu estilo!</h1><p>Moda feminina, masculina e infantil em um só lugar.</p><button onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">COMPRAR AGORA</button></div>
+  <div class="hero-art" aria-hidden="true">🛍️</div><div class="hero-stamp">Qualidade que você sente!<br>♡ Estilo para todas as ocasiões</div>
+</section>
+<section class="category-strip" id="categorias">
+  <a class="category-tile" href="#produtos"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=300&auto=format&fit=crop&q=80" alt="Vestidos">Vestidos</a>
+  <a class="category-tile" href="#produtos"><img src="https://images.unsplash.com/photo-1564257577-6a3f2d3f7f6f?w=300&auto=format&fit=crop&q=80" alt="Blusas">Blusas</a>
+  <a class="category-tile" href="#produtos"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=300&auto=format&fit=crop&q=80" alt="Calças">Calças</a>
+  <a class="category-tile" href="#produtos"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=300&auto=format&fit=crop&q=80" alt="Shorts">Shorts</a>
+  <a class="category-tile" href="#produtos"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300&auto=format&fit=crop&q=80" alt="Jaquetas">Jaquetas</a>
+  <a class="category-tile" href="#produtos"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&auto=format&fit=crop&q=80" alt="Camisetas">Camisetas</a>
+  <a class="category-tile" href="#produtos"><img src="https://images.unsplash.com/photo-1506629905607-d9a9d8f5d9d4?w=300&auto=format&fit=crop&q=80" alt="Moda fitness">Moda Fitness</a>
+  <a class="category-tile" href="#produtos"><img src="https://images.unsplash.com/photo-1519238263530-99a5c2a6b3b3?w=300&auto=format&fit=crop&q=80" alt="Infantil">Infantil</a>
+  <a class="category-tile" href="#produtos"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&auto=format&fit=crop&q=80" alt="Acessórios">Acessórios</a>
+  <a class="category-tile" href="#ofertas"><img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=300&auto=format&fit=crop&q=80" alt="Promoções">Promoções</a>
+</section>
+<section class="promo-banners" id="ofertas">
+  <div class="promo-card pink"><b>🚚</b><div>Frete Grátis*<br><small>Acima de R$ 99,90</small></div></div>
+  <div class="promo-card blue"><b>🛡️</b><div>Compra Segura<br><small>Seus dados protegidos</small></div></div>
+  <div class="promo-card purple"><b>💳</b><div>Parcele em até 12x*<br><small>Consulte condições</small></div></div>
+</section>
 <section class="section" id="produtos">
-  <h2>⭐ Mais Vendidos</h2>
+  <div class="section-heading"><h2>🔥 Mais Vendidos</h2><a href="#produtos">Ver todos →</a></div>
   <div class="products" id="productList">
+    <article class="product" data-name="Blusa feminina preta" data-category="feminino blusa">
+      <span class="discount">-25%</span><button class="favorite" aria-label="Favoritar">♡</button><img class="product-photo" src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=600&auto=format&fit=crop&q=80" alt="Blusa feminina">
+      <div class="product-info"><h3>Blusa feminina casual</h3><div class="old-price">R$ 79,90</div><div class="price">R$ 59,90</div><div class="installments">ou 3x de R$ 19,97</div><button class="add-cart">Adicionar ao carrinho</button></div>
+    </article>
+    <article class="product" data-name="Camiseta masculina" data-category="masculino camiseta">
+      <span class="discount">-20%</span><button class="favorite" aria-label="Favoritar">♡</button><img class="product-photo" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&auto=format&fit=crop&q=80" alt="Camiseta masculina">
+      <div class="product-info"><h3>Camiseta masculina básica</h3><div class="old-price">R$ 49,90</div><div class="price">R$ 39,90</div><div class="installments">ou 2x de R$ 19,95</div><button class="add-cart">Adicionar ao carrinho</button></div>
+    </article>
+    <article class="product" data-name="Calça jeans" data-category="feminino masculino calça">
+      <span class="discount">-30%</span><button class="favorite" aria-label="Favoritar">♡</button><img class="product-photo" src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&auto=format&fit=crop&q=80" alt="Calça jeans">
+      <div class="product-info"><h3>Calça jeans tradicional</h3><div class="old-price">R$ 129,90</div><div class="price">R$ 90,90</div><div class="installments">ou 5x de R$ 18,18</div><button class="add-cart">Adicionar ao carrinho</button></div>
+    </article>
+    <article class="product" data-name="Roupa infantil" data-category="infantil">
+      <span class="discount">-18%</span><button class="favorite" aria-label="Favoritar">♡</button><img class="product-photo" src="https://images.unsplash.com/photo-1519238263530-99a5c2a6b3b3?w=600&auto=format&fit=crop&q=80" alt="Roupa infantil">
+      <div class="product-info"><h3>Conjunto infantil</h3><div class="old-price">R$ 84,90</div><div class="price">R$ 69,90</div><div class="installments">ou 3x de R$ 23,30</div><button class="add-cart">Adicionar ao carrinho</button></div>
+    </article>
+    <article class="product" data-name="Moletom preto" data-category="masculino blusa">
+      <span class="discount">-22%</span><button class="favorite" aria-label="Favoritar">♡</button><img class="product-photo" src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&auto=format&fit=crop&q=80" alt="Moletom">
+      <div class="product-info"><h3>Moletom casual</h3><div class="old-price">R$ 159,90</div><div class="price">R$ 124,90</div><div class="installments">ou 6x de R$ 20,82</div><button class="add-cart">Adicionar ao carrinho</button></div>
+    </article>
   </div>
 </section>
+</main>
+<footer id="conta"><strong>LP MODAS — Vista seu estilo!</strong><p style="margin-top:8px">Moda feminina, masculina e infantil.</p><small>*Frete, parcelamento, preços e produtos ilustrativos. Condições reais serão configuradas pela loja.</small></footer>
+<a class="whatsapp" href="https://wa.me/" target="_blank" rel="noopener">☏ Fale conosco</a>
+<div class="bottom-nav"><a href="#"><span>⌂</span>Início</a><a href="#categorias"><span>▦</span>Categorias</a><a href="#ofertas"><span>◇</span>Promoções</a><a href="#favoritos"><span>♡</span>Favoritos</a><a href="#conta"><span>▤</span>Meus pedidos</a><a href="#conta"><span>•••</span>Mais</a></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+let cart=0;
+const count=document.getElementById('cartCount');
+const toast=document.getElementById('toast');
+function notify(message){toast.textContent=message;toast.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.style.display='none',2200)}
+document.querySelectorAll('.add-cart').forEach(button=>button.addEventListener('click',()=>{cart++;count.textContent=cart;notify('Produto adicionado ao carrinho!')}));
+document.querySelectorAll('.favorite').forEach(button=>button.addEventListener('click',()=>{button.classList.toggle('selected');button.textContent=button.classList.contains('selected')?'♥':'♡';notify(button.classList.contains('selected')?'Adicionado aos favoritos!':'Removido dos favoritos.')}))
+document.getElementById('searchForm').addEventListener('submit',event=>{event.preventDefault();const term=document.getElementById('searchInput').value.trim().toLocaleLowerCase('pt-BR');let found=0;document.querySelectorAll('.product').forEach(card=>{const match=(card.dataset.name+' '+card.dataset.category).toLocaleLowerCase('pt-BR').includes(term);card.style.display=(!term||match)?'':'none';if(!term||match)found++});document.getElementById('produtos').scrollIntoView({behavior:'smooth'});notify(term?(found?found+' produto(s) encontrado(s).':'Nenhum produto encontrado.'):'Mostrando todos os produtos.')});
+</script>
 </body>
 </html>
