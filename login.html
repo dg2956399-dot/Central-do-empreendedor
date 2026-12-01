@@ -985,6 +985,12 @@ await db.auth.signOut();
 }
 
 initialize();
+
+// Exibe a janela de doação automaticamente ao entrar no site.
+// O visitante pode fechar a janela normalmente e continuar navegando.
+window.addEventListener("load",()=>{
+  setTimeout(()=>openDonation(),300);
+});
 </script>
 </body>
 </html>
